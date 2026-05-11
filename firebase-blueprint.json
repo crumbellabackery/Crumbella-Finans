@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Kategori",
+      "description": "Ürünlerin gruplandırılması için kullanılan kategoriler.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Kategori adı" },
+        "description": { "type": "string", "description": "Kategori açıklaması" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name"]
+    },
+    "Product": {
+      "title": "Ürün / Ham Madde",
+      "description": "Satın alınan ve tariflerde kullanılan ham maddeler.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "barcode": { "type": "string" },
+        "purchasePrice": { "type": "number", "description": "Alış fiyatı" },
+        "quantity": { "type": "number", "description": "Alınan miktar" },
+        "unitType": { "type": "string", "enum": ["gr", "kg", "ml", "lt", "adet", "paket"] },
+        "minStock": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "supplier": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "unitCost": { "type": "number", "description": "Birim (gr/ml/adet) başı maliyet" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "purchasePrice", "quantity", "unitType", "categoryId"]
+    },
+    "Recipe": {
+      "title": "Tarif",
+      "description": "Üretilen son ürünlerin tarifleri.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "salePrice": { "type": "number" },
+        "servings": { "type": "number", "description": "Porsiyon sayısı" },
+        "prepTime": { "type": "number", "description": "Hazırlık süresi (dakika)" },
+        "imageUrl": { "type": "string" },
+        "totalMaterialCost": { "type": "number" },
+        "packagingCost": { "type": "number" },
+        "laborCost": { "type": "number" },
+        "overheadCost": { "type": "number" },
+        "totalProductionCost": { "type": "number" },
+        "costPerServing": { "type": "number" },
+        "profitMargin": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "salePrice", "servings"]
+    },
+    "RecipeIngredient": {
+      "title": "Tarif Malzemesi",
+      "description": "Bir tarifin içerdiği ham madde miktarı.",
+      "type": "object",
+      "properties": {
+        "recipeId": { "type": "string" },
+        "productId": { "type": "string" },
+        "amount": { "type": "number" },
+        "unitType": { "type": "string" },
+        "calculatedCost": { "type": "number" }
+      },
+      "required": ["recipeId", "productId", "amount"]
+    },
+    "Sale": {
+      "title": "Satış",
+      "description": "Gerçekleşen satış kayıtları.",
+      "type": "object",
+      "properties": {
+        "itemType": { "type": "string", "enum": ["recipe", "product"] },
+        "itemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "profit": { "type": "number" },
+        "paymentType": { "type": "string", "enum": ["nakit", "kredi_karti", "havale"] },
+        "date": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Expense": {
+      "title": "Gider",
+      "description": "İşletme giderleri.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["kira", "elektrik", "su", "personel", "paketleme", "reklam", "ulasim", "diger"] },
+        "date": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      }
+    },
+    "StockMovement": {
+      "title": "Stok Hareketi",
+      "description": "Stok giriş ve çıkış kayıtları.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["satın_alma", "satış", "fire", "manuel", "üretim"] },
+        "date": { "type": "string", "format": "date-time" },
+        "description": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": { "schema": "Category", "description": "Kategoriler" },
+    "/products/{productId}": { "schema": "Product", "description": "Ham maddeler" },
+    "/recipes/{recipeId}": { "schema": "Recipe", "description": "Tarifler" },
+    "/recipes/{recipeId}/ingredients/{ingredientId}": { "schema": "RecipeIngredient", "description": "Tarif malzemeleri" },
+    "/sales/{saleId}": { "schema": "Sale", "description": "Satışlar" },
+    "/expenses/{expenseId}": { "schema": "Expense", "description": "Giderler" },
+    "/stockMovements/{movementId}": { "schema": "StockMovement", "description": "Stok hareketleri" }
+  }
+}
