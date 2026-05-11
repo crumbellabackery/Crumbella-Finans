@@ -1,6 +1,6 @@
 import { signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
 import { auth } from '../../lib/firebase';
-import { Button } from '../ui/button';
+import { Button } from "../../../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { Coffee, UtensilsCrossed } from 'lucide-react';
 import { motion } from 'motion/react';
