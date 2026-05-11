@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { auth } from '../../lib/firebase';
 import { signOut } from 'firebase/auth';
-import { Button } from '../ui/button';
+import { Button } from '@/components/ui/button';
 import { cn } from '../../lib/utils';
 import { toast } from 'sonner';
 import { useState, useEffect } from 'react';
